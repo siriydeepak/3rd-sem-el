@@ -1,67 +1,23 @@
-# Environment variables & secrets
+# Environment variables and secrets
 .env
-*.env
-backend/.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
 
-# Python
+# Python generated files and virtual environments
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-env/
-venv/
 .venv/
-ENV/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-pip-wheel-metadata/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+venv/
 
-# Backend generated data & outputs
-backend/data/
-backend/data/uploads/*
-backend/data/outputs/*
-!backend/data/uploads/.gitkeep
-!backend/data/outputs/.gitkeep
-
-# Model checkpoints & large binary weights (>100MB)
-*.pt
-*.pth
-*.onnx
-*.bin
-checkpoints/
-backend/feature_extraction/checkpoints/
-
-# Node & Next.js
+# Frontend generated files
 node_modules/
-frontend/node_modules/
 .next/
-frontend/.next/
 out/
-frontend/out/
 build/
-frontend/build/
-.turbo/
-frontend/.turbo/
 
-# OS files
-.DS_Store
-Thumbs.db
-
-drive-download-*.zip
-*.zip
-
+# Large satellite rasters - share separately for now
+heatscape_ml/data/*.tif
+heatscape_ml/data/*.tiff

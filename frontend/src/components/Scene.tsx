@@ -24,16 +24,16 @@ export default function Scene({ step }: SceneProps) {
   const show3D = step === 1 || step === 2 || step === 3;
 
   return (
-    <div className="w-full h-full relative flex items-center justify-center">
+    <div className="relative flex h-full min-h-[420px] w-full items-center justify-center overflow-hidden">
       
       {/* 3D Canvas layer */}
       <div 
         className="absolute inset-0 z-10 transition-opacity duration-1000 ease-in-out"
         style={{ opacity: show3D ? 1 : 0, pointerEvents: show3D ? "auto" : "none" }}
       >
-        <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
-          <ambientLight intensity={1.2} />
-          <directionalLight position={[10, 10, 10]} intensity={2.0} />
+        <Canvas camera={{ position: [5, 4, 8], fov: 40 }}>
+          <ambientLight intensity={0.7} />
+          <directionalLight position={[5, 8, 6]} intensity={2.5} />
           <directionalLight position={[-10, -10, -10]} intensity={1.5} color="#06D6A0" />
           <directionalLight position={[0, 10, -10]} intensity={1.0} />
           <directionalLight position={[-10, 10, 10]} intensity={1.0} />
@@ -42,7 +42,6 @@ export default function Scene({ step }: SceneProps) {
             <MorphingViewer step={step} />
             {/* Always show rings, they look cool! */}
             <Rings />
-            <Environment preset="city" />
             <ContactShadows position={[0, -2.5, 0]} opacity={0.4} scale={10} blur={2} far={4} />
           </Suspense>
 
